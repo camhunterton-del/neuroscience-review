@@ -2671,10 +2671,146 @@
     </div>
 
     <!-- ============ EDITORIAL GRID ============ -->
+    <section class="bench-grid-wrap" aria-label="Newest experiment on the bench">
+      <div class="bench-inner">
+      <div class="bench-group" id="rust-group">
+        <h2 class="bench-section-kicker">Newest deep-dive companion</h2>
+        <div class="bench-grid">
+          <style id="rust-demo-styles">
+            .rust-demo__wrap{display:grid;gap:1.1rem;}
+            .rust-stage{background:var(--panel2,rgba(0,0,0,.14));border:1px solid var(--line,rgba(120,140,150,.25));border-radius:12px;padding:1.1rem 1rem .9rem;}
+            .rust-stage svg{width:100%;height:auto;display:block;overflow:visible;}
+            .rust-stage text{font-family:var(--mono,ui-monospace,monospace);}
+            .rust-t-ink{fill:var(--text,#232b2f);font-size:13px;font-weight:600;}
+            .rust-t-mut{fill:var(--text-muted,#6b7178);font-size:12px;}
+            .rust-controls{display:grid;gap:.65rem;}
+            .rust-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.92rem;}
+            .rust-row label{min-width:11rem;color:var(--text,#232b2f);font-weight:600;}
+            .rust-row input[type=range]{flex:1;min-width:170px;accent-color:var(--teal,#2d5d7b);}
+            .rust-row output{font-variant-numeric:tabular-nums;min-width:7.5ch;color:var(--text,#232b2f);font-weight:600;}
+            .rust-toggle{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;color:var(--text,#232b2f);font-weight:600;cursor:pointer;}
+            .rust-reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;}
+            .rust-read{background:var(--panel2,rgba(0,0,0,.14));border:1px solid var(--line,rgba(120,140,150,.25));border-radius:10px;padding:.7rem .8rem;}
+            .rust-read__num{display:block;font-family:var(--mono,ui-monospace,monospace);font-size:1.3rem;color:var(--teal,#2d5d7b);font-variant-numeric:tabular-nums;}
+            .rust-read__lab{display:block;font-size:.78rem;line-height:1.35;color:var(--text-muted,#6b7178);margin-top:.25rem;}
+            .rust-note{font-size:.9rem;line-height:1.55;color:var(--text-muted,#6b7178);margin:.2rem 0 0;}
+            .rust-note b{color:var(--text,#232b2f);}
+            .rust-caveat{font-size:.85rem;line-height:1.5;color:var(--text-muted,#6b7178);margin:.9rem 0 0;}
+            .rust-caveat b{color:var(--text,#232b2f);}
+            @media (max-width:560px){.rust-reads{grid-template-columns:1fr}.rust-row label{min-width:0}.rust-row input[type=range]{width:100%}}
+          </style>
+          <section id="practice-vs-rust" class="demo-card demo-card--wide reveal" aria-label="Practice versus rust, an interactive schematic, deep-dive companion">
+            <div class="demo-card__head">
+              <p class="demo-card__kicker">Memory &middot; deep-dive companion</p>
+              <h3 class="demo-card__title">Practice versus rust</h3>
+              <p class="demo-card__note">In mice, the brain&rsquo;s immune cells eat the new myelin wrapped around the neurons that hold a motor memory &mdash; but only once those neurons go quiet. Leave the rod alone and the sheaths thin; run it once a week and they hold. Move the weeks and flip the refresher to see the three things the study measured move together. Pairs with the article <a href="posts/why-we-forget.html">The skill you stop practicing is being eaten. A mouse study found the cell doing it.</a></p>
+            </div>
+            <div class="rust-demo__wrap" id="rust-demo">
+              <div class="rust-stage">
+                <svg viewBox="0 0 620 210" role="img" aria-labelledby="rust-svg-title">
+                  <title id="rust-svg-title">A schematic axon of a tagged motor-cortex neuron. Its myelin segments thin as the weeks since training increase, unless the weekly refresher run is switched on. A microglial cell beside it fills with swallowed myelin as the segments shrink.</title>
+                  <line x1="40" y1="92" x2="520" y2="92" stroke="var(--text-muted,#6b7178)" stroke-width="3" opacity=".55"/>
+                  <g id="rust-sheaths"></g>
+                  <text x="40" y="52" class="rust-t-ink">memory-associated myelin</text>
+                  <text x="40" y="132" class="rust-t-mut">axon of a tagged motor-cortex neuron</text>
+                  <g id="rust-microglia">
+                    <circle cx="570" cy="92" r="30" fill="none" stroke="var(--teal,#2d5d7b)" stroke-width="2" opacity=".45"/>
+                    <circle cx="570" cy="92" r="17" fill="var(--teal,#2d5d7b)" opacity=".18"/>
+                    <g id="rust-crumbs"></g>
+                    <text x="570" y="146" class="rust-t-mut" text-anchor="middle">microglia</text>
+                  </g>
+                  <rect x="40" y="172" width="480" height="11" rx="5.5" fill="var(--line,rgba(120,140,150,.3))"/>
+                  <rect x="40" y="172" width="0" height="11" rx="5.5" fill="var(--teal,#2d5d7b)" id="rust-bar"/>
+                  <text x="40" y="202" class="rust-t-mut" id="rust-bar-label">forgetting (decay index)</text>
+                </svg>
+              </div>
+              <div class="rust-controls">
+                <div class="rust-row">
+                  <label for="rust-weeks">Weeks since training</label>
+                  <input type="range" id="rust-weeks" min="0" max="5" step="1" value="2">
+                  <output id="rust-weeks-out" for="rust-weeks">2 weeks</output>
+                </div>
+                <div class="rust-row">
+                  <label class="rust-toggle" for="rust-practice"><input type="checkbox" id="rust-practice"> One refresher run a week</label>
+                </div>
+              </div>
+              <div class="rust-reads" aria-live="polite">
+                <div class="rust-read"><span class="rust-read__num" id="rust-myelin">100%</span><span class="rust-read__lab">myelin thickness, relative to the end of training</span></div>
+                <div class="rust-read"><span class="rust-read__num" id="rust-react">high</span><span class="rust-read__lab">engram cells firing again on the test</span></div>
+                <div class="rust-read"><span class="rust-read__num" id="rust-decay">0%</span><span class="rust-read__lab">decay index, the drop from the last training run</span></div>
+              </div>
+              <p class="rust-note" id="rust-readout"></p>
+              <p class="rust-caveat"><b>What this leaves out.</b> The shapes here are illustrative, not the study&rsquo;s data. The paper reports two timepoints, 14 and 35 days, not a continuous curve, and its myelin numbers are sheath length, diameter and G-ratio measured in separate groups of mice rather than one sheath followed over time. Everything in it is mouse motor cortex and a rotarod skill; whether the same mechanism runs in a person who stopped practicing is unknown. The decay index is a drop in how long a mouse stays on a rod, which is a measure of one skill, not of memory in general.</p>
+            </div>
+            <p class="demo-card__cite">Built from Hu et al., Gu and Wang labs, <em>Nature Neuroscience</em> 2026 &middot; a schematic of the paper&rsquo;s logic, not a model of its data.</p>
+          </section>
+          <script>
+(function(){
+  var root=document.getElementById('rust-demo'); if(!root) return;
+  var weeks=document.getElementById('rust-weeks'),
+      prac=document.getElementById('rust-practice'),
+      wout=document.getElementById('rust-weeks-out'),
+      grp=document.getElementById('rust-sheaths'),
+      crumbs=document.getElementById('rust-crumbs'),
+      bar=document.getElementById('rust-bar'),
+      barLab=document.getElementById('rust-bar-label'),
+      mye=document.getElementById('rust-myelin'),
+      rea=document.getElementById('rust-react'),
+      dec=document.getElementById('rust-decay'),
+      read=document.getElementById('rust-readout'),
+      NS='http://www.w3.org/2000/svg';
+  var segs=[[60,118],[136,194],[212,270],[288,346],[364,422],[440,498]];
+  function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+  function render(){
+    var w=+weeks.value, kept=prac.checked;
+    var t=kept?1:Math.max(0.34,1-0.132*w);
+    var decay=kept?Math.round(Math.min(6,1.2*w)):Math.round(Math.pow(w,1.9)*1.9);
+    var react=kept?'high':(w<=2?'high':(w<=3?'slipping':'low'));
+    wout.textContent=(w===1?'1 week':w+' weeks');
+    clear(grp);
+    segs.forEach(function(s){
+      var h=Math.max(3,18*t);
+      var r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',s[0]); r.setAttribute('y',92-h/2);
+      r.setAttribute('width',s[1]-s[0]); r.setAttribute('height',h);
+      r.setAttribute('rx',Math.min(6,h/2));
+      r.setAttribute('fill','var(--teal,#2d5d7b)');
+      r.setAttribute('opacity',(0.42+0.58*t).toFixed(2));
+      grp.appendChild(r);
+    });
+    clear(crumbs);
+    var n=Math.round((1-t)*7);
+    for(var i=0;i<n;i++){
+      var a=(i/7)*Math.PI*2, c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',570+Math.cos(a)*9); c.setAttribute('cy',92+Math.sin(a)*9);
+      c.setAttribute('r',2.6); c.setAttribute('fill','var(--teal,#2d5d7b)'); c.setAttribute('opacity','.95');
+      crumbs.appendChild(c);
+    }
+    bar.setAttribute('width',Math.max(0,Math.min(480,decay/45*480)));
+    barLab.textContent='forgetting (decay index) — about '+decay+'%';
+    mye.textContent=Math.round(t*100)+'%';
+    rea.textContent=react;
+    dec.textContent=decay+'%';
+    read.textContent=kept
+      ? 'With one run a week the tagged neurons keep firing, CD47 stays up on their sheaths, and microglia take very little. At five weeks the skill is largely intact — which is what the retrained mice did.'
+      : (w===0
+        ? 'At the end of training the memory-associated myelin is newly built and at full thickness.'
+        : 'After '+(w===1?'1 week':w+' weeks')+' without practice the tagged neurons reactivate less, CD47 falls, and microglia take more of the sheath. Thinner insulation means the engram fires less in sync, and the skill reads worse.');
+  }
+  weeks.addEventListener('input',render);
+  prac.addEventListener('change',render);
+  render();
+})();
+          </script>
+        </div>
+      </div>
+      </div>
+    </section>
+
     <section class="bench-grid-wrap" aria-label="Experiments on the bench">
       <div class="bench-inner">
       <div class="bench-group" id="resil-group">
-        <h2 class="bench-section-kicker">Newest deep-dive companion</h2>
+        <h2 class="bench-section-kicker">Alzheimer's deep-dive companion</h2>
         <div class="bench-grid">
           <style>
             .resil-demo{max-width:660px;margin:1rem auto 0;font-family:'Inter',system-ui,sans-serif;color:var(--text,#232b2f);
