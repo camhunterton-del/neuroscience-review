@@ -44,6 +44,14 @@ function check(post, file) {
 }
 
 let bskySession = null
+async function postBlueskyLoginOnly() {
+  const r = await fetch(`${BSKY_PDS}/xrpc/com.atproto.server.createSession`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ identifier: BSKY_HANDLE, password: process.env.BLUESKY_APP_PASSWORD }),
+  })
+  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`)
+}
 async function postBluesky(post) {
   if (!bskySession) {
     const r = await fetch(`${BSKY_PDS}/xrpc/com.atproto.server.createSession`, {
@@ -98,7 +106,21 @@ async function postInstagram(post) {
 async function main() {
   if (!fs.existsSync(OUTBOX)) return console.log('No outbox folder.')
   const files = fs.readdirSync(OUTBOX).filter((f) => f.endsWith('.json')).sort()
-  if (!files.length) return console.log('Outbox is empty. Nothing to post.')
+  if (!files.length) {
+    console.log('Outbox is empty. Nothing to post.')
+    // With nothing to post, still confirm the saved Bluesky password works by
+    // logging in only. This posts nothing; a bad password turns the run red.
+    if (!DRY && process.env.BLUESKY_APP_PASSWORD) {
+      try {
+        await postBlueskyLoginOnly()
+        console.log(`Bluesky login check: OK (${BSKY_HANDLE}). Nothing was posted.`)
+      } catch (e) {
+        console.error(`Bluesky login check FAILED: ${e.message}`)
+        process.exitCode = 1
+      }
+    }
+    return
+  }
 
   const ready = {
     bluesky: Boolean(process.env.BLUESKY_APP_PASSWORD),
