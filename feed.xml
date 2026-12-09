@@ -5,8 +5,15 @@
   <link href="https://theneuroreview.com/feed.xml" rel="self"/>
   <link href="https://theneuroreview.com/"/>
   <id>https://theneuroreview.com/</id>
-  <updated>2026-11-18T13:00:00Z</updated>
+  <updated>2026-12-09T13:00:00Z</updated>
   <author><name>Cameron Hunterton</name></author>
+  <entry>
+    <title>The skill you stop practicing is being eaten. A mouse study found the cell doing it.</title>
+    <link href="https://theneuroreview.com/posts/why-we-forget.html"/>
+    <id>https://theneuroreview.com/posts/why-we-forget.html</id>
+    <updated>2026-12-09T13:00:00Z</updated>
+    <summary>Forgetting a motor skill isn&apos;t passive decay. In mice, the brain&apos;s immune cells nibble away the new myelin wrapped around the neurons that hold the memory, and they do it only once those neurons go quiet.</summary>
+  </entry>
   <entry>
     <title>Some people reach 75 with the memory of a 45-year-old. A brain scan is starting to read the difference.</title>
     <link href="https://theneuroreview.com/posts/super-agers-brain-signature.html"/>
