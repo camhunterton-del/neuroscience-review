@@ -1,69 +1,51 @@
-# The Neuroscience Review
+# How The Neuroscience Review site works
 
-A clean, static website for a neuroscience blog. No build step, no dependencies — just open `index.html` to view, or drag the folder onto a static host to deploy.
+*Plain-language guide, current as of December 9, 2026. It replaces the June setup notes (the old README, HANDOFF.md and NEXT-STEPS.md), which described a two-post site that no longer exists.*
 
-## What's in here
+## The short version
 
-```
-neuroscience-made-easy/
-├── index.html               Homepage with post list
-├── about.html               About page
-├── css/
-│   └── styles.css           Shared stylesheet (uses Google Fonts CDN)
-├── posts/
-│   ├── what-is-a-neuron.html
-│   └── dopamine-doesnt-do-what-you-think.html
-└── README.md                This file
-```
+The site is a set of plain web pages stored in the GitHub repository `camhunterton-del/neuroscience-review`. GitHub Pages serves them at **theneuroreview.com**. There is no build step and no database. Whatever is on the `main` branch is what readers see, and a change goes live about a minute after it lands there.
 
-Two starter posts are published, both written to the positioning doc (`neuroscience-made-easy-positioning.md` in the parent folder):
+## What's on the site
 
-1. **What is a neuron, really?** — the foundational first-principles post that every later post can reference.
-2. **Dopamine doesn't do what you think it does.** — a myth-busting deep dive that establishes credibility and gives the blog an immediate point of view.
+- **Wednesday deep dives** (`posts/`, 25 so far). Paper breakdowns and first-principles explainers, plus Commons pieces by contributors. Most recent: "Why we forget" (Dec 9).
+- **Research briefs** (`news.html`). Short, verified news items, filterable by topic. The latest ones also appear in the Research Briefs rail on the homepage.
+- **The Lab** (`lab.html`). Interactive demos, often paired with a post, plus the 3D brain, neuron and synapse explorers and three quick tools (blind spot, reaction time, Stroop).
+- **Reader paths.** Start here, Topics, Brain myths, Resources (books, podcasts, conferences, journals), the Funding finder, and search.
+- **Contributors.** The Commons, Write for us, author pages (`authors/`, built from `_template.html`), and The Paper That Hooked Me Q&A column.
+- **Trust pages.** About, How we fact-check (`trust.html`), disclaimer, privacy, terms.
 
-Both are drafts. Read through them carefully and adjust anything that doesn't sound like your voice before publishing.
+## How a new post goes live
 
-## To view locally
+Posts are now added by hand in Claude Code and committed straight to `main`. A new post touches about eight files: the post page itself, a thumbnail in `img/`, the homepage, the All articles list (`posts.html`), the RSS feed (`feed.xml`), the sitemap, the search index, and the author's page. A paired Lab demo is a separate change to `lab.html`.
 
-Double-click `index.html`. It opens in your default browser.
+The older method (stage the post on its own branch, then let a dated scheduled job merge it on Wednesday morning) was retired, and its leftover jobs were removed on December 9. They are still in the repository's history if ever needed.
 
-## To deploy (recommended: Netlify Drop)
+## How research briefs go live
 
-1. Go to https://app.netlify.com/drop
-2. Drag the entire `neuroscience-made-easy` folder onto the page
-3. Netlify gives you a live URL (e.g. `neuroscience-made-easy.netlify.app`) within seconds — free forever
-4. To use a custom domain (`neurosciencemadeeasy.com`), buy the domain (Namecheap, Porkbun, Cloudflare ~$10/yr) and point it at the Netlify site
+By hand. The automatic daily news job was switched off on November 24 because the paid AI key behind it had run out and it had quietly stopped publishing in late October. Briefs are now found, checked against the paper, and added to `news.html` and the homepage rail in a Claude Code session.
 
-Other free options: **GitHub Pages**, **Vercel**, **Cloudflare Pages**. All work the same way — give them static files, get back a live URL.
+## What runs on its own
 
-## To add a new post
+- **Site watchdog**, every 6 hours and after every change to `main`. It checks that every page loads, links and images resolve, briefs are in date order, author pages agree with each other, the search index is current, and the feed and sitemap are valid. If anything fails it opens an issue on GitHub, and it closes the issue once the problem is fixed. All checks passed on December 9.
+- **Lab smoke test**, whenever the Lab or 3D explorers change. A robot browser opens them to confirm they still start.
 
-1. Copy one of the existing files in `posts/` as a template (e.g. `cp posts/what-is-a-neuron.html posts/your-new-post.html`).
-2. Edit the title, subtitle, date, read time, and body content.
-3. Open `index.html` and add a new `<li class="post-card">` block at the top of the post list pointing to your new file.
+## What is switched off (manual only)
 
-## To make the Subscribe button actually work
+- **Daily morning digest** (contributor outreach, inbox reply drafts, subscriber and Bluesky numbers): off since November 24. Outreach and reply sweeps are done by hand.
+- **Newsletter send** through Buttondown: manual only, and a manual run creates a draft by default rather than emailing anyone.
+- **Bluesky auto-posting**: only ran inside the news job, so it is off too.
+- **Outreach, ledger refresh, subscriber activation**: manual buttons in GitHub's Actions tab.
 
-Right now the form just shows an alert. To connect it to a real email service:
+## Where readers follow along
 
-1. Sign up for a free transactional/newsletter provider — **Buttondown** ($9/mo, very clean) or **ConvertKit** (free up to 1,000 subscribers) are good choices.
-2. Each provider gives you an HTML form snippet — replace the `<form class="cta__form">` element in all three HTML files (`index.html`, `about.html`, both posts) with their snippet.
+- Email newsletter: Buttondown (the signup forms on the site point there).
+- Substack: theneuroreview.substack.com. Nothing in the repo posts there; it's done by hand.
+- Bluesky: theneuroreview.bsky.social.
+- RSS: theneuroreview.com/feed.xml.
 
-## Design notes
+## Other documents in the repo
 
-- **Fonts:** Newsreader (body, serif) and Inter (UI, sans) — both loaded from Google Fonts.
-- **Colors:** Editorial cream background, near-black text, single deep-teal accent. All defined as CSS variables at the top of `styles.css` — change them in one place to retheme the whole site.
-- **Layout:** Reading column capped at 680px for comfortable line length. Responsive down to mobile.
-
-## Editorial standards (from the positioning doc)
-
-Before publishing any post, run this checklist:
-
-1. Every factual claim is sourced or sourceable.
-2. No hedging without explaining — "studies suggest" must be replaced with specifics.
-3. Don't conflate animal models with humans.
-4. Distinguish correlation from causation, every time.
-5. When something is contested, present both sides.
-6. Acknowledge what you don't know.
-
-If a post doesn't deliver on both halves of the promise — accurate enough for a science-literate reader, readable enough for a smart non-scientist — it isn't ready.
+- **POSITIONING.md**: still the voice and editorial-standards doc.
+- **THE-PAPER-THAT-HOOKED-ME-questions.md**: the question set for that column.
+- The June notes (HANDOFF.md, NEXT-STEPS.md) and the old publishing template were removed on December 9, since they described the retired setup.
