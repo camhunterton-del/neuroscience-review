@@ -859,6 +859,9 @@
   .news-item h2 a:hover, .news-item h3 a:hover { color: var(--accent); }
   .news-item p { margin: 0 0 0.5rem; }
   .news-item__caveat { color: var(--muted); font-size: 0.95rem; }
+  .news-item__republish { font-family: var(--sans); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0.2rem 0 0; }
+  .news-item__republish a { color: var(--muted); text-decoration: none; }
+  .news-item__republish a:hover { color: var(--accent); text-decoration: underline; }
   .news-item::after { content: ""; display: table; clear: both; }
   .news-item__thumb { float: right; width: 150px; margin: 0.2rem 0 0.7rem 1.4rem; }
   .news-item__thumb img { width: 150px; height: 100px; object-fit: cover; border-radius: 6px; display: block; }
@@ -1043,7 +1046,7 @@
     <article class="post post--news">
       <header class="news-hero">
         <h1 class="news-hero__label">News</h1>
-        <p class="news-hero__sub">Recent brain research, each note checked against its source and linked to the original.</p>
+        <p class="news-hero__sub">Recent brain research, each note checked against its source and linked to the original. Free to <a href="republish.html">republish</a> with credit.</p>
       </header>
 
       <div class="callout" style="margin:0 0 1.9rem">
@@ -1882,5 +1885,6 @@
 <script>(function(){try{var k="tnr-privacy-ack";var bar=document.getElementById("privacy-bar");if(!bar)return;var ack=null;try{ack=localStorage.getItem(k);}catch(e){}if(!ack){bar.hidden=false;requestAnimationFrame(function(){bar.classList.add("is-visible");try{document.body.style.paddingBottom=getComputedStyle(bar).position==="fixed"?bar.offsetHeight+"px":"";}catch(e){}});}var b=document.getElementById("privacy-ok");if(b){b.addEventListener("click",function(){bar.classList.remove("is-visible");try{document.body.style.paddingBottom="";}catch(e){}try{localStorage.setItem(k,"1");}catch(e){}setTimeout(function(){bar.hidden=true;},340);});}}catch(e){}})();</script>
 <!-- /privacy-notice -->
 
+<script>(function(){document.querySelectorAll("article.news-item[id^='n-']").forEach(function(a){if(a.querySelector(".news-item__republish"))return;var p=document.createElement("p");p.className="news-item__republish";var l=document.createElement("a");l.href="republish.html#"+a.id;l.textContent="Republish";p.appendChild(l);a.appendChild(p);});})();</script>
 </body>
 </html>

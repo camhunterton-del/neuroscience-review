@@ -326,4 +326,10 @@
     <loc>https://theneuroreview.com/authors/evelyn-nye.html</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
+  <url>
+    <loc>https://theneuroreview.com/republish.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
