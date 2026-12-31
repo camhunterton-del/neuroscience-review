@@ -5,8 +5,15 @@
   <link href="https://theneuroreview.com/feed.xml" rel="self"/>
   <link href="https://theneuroreview.com/"/>
   <id>https://theneuroreview.com/</id>
-  <updated>2026-12-09T13:00:00Z</updated>
+  <updated>2026-12-30T13:00:00Z</updated>
   <author><name>Cameron Hunterton</name></author>
+  <entry>
+    <title>Zebra finches may learn a tune on the same clock they sing it to. Chilling it during lessons sped up the song.</title>
+    <link href="https://theneuroreview.com/posts/songbird-memory-clock.html"/>
+    <id>https://theneuroreview.com/posts/songbird-memory-clock.html</id>
+    <updated>2026-12-30T13:00:00Z</updated>
+    <summary>Researchers at MIT cooled one small brain region in young zebra finches, only while the birds listened to their teacher. After weeks of practice at normal temperature, the birds sang recognizable copies of the lesson, with syllables that ran short.</summary>
+  </entry>
   <entry>
     <title>The skill you stop practicing is being eaten. A mouse study found the cell doing it.</title>
     <link href="https://theneuroreview.com/posts/why-we-forget.html"/>
